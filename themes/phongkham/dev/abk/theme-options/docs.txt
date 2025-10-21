@@ -1,0 +1,41 @@
+﻿***
+Chú ý: Nếu Plugin 'redux-framework' chưa đc cài thì sẽ tự động nhúng mặc định '\theme-options\ReduxCore'
+***
+Download: https://wordpress.org/plugins/redux-framework/
+*/ Create folder INC: themes/name-theme/inc
+*/ Edit file: function.php
+===>>>>
+require(get_template_directory() . '/inc/theme-options/index.php');
+
+=> GET OPTIONS
+$button_font_size =  get_option_data('button_font_size');
+
+---------
+*/ Cấu hình: Thay doi Text, Menu trong options/functions.php
+*/ Tao tab, field trong: options/function.options.php
+	+/ Bước 1: Duplicate folder mẫu 'a-sample': inc\theme-options\options\tabs\a-sample
+	+/ Bước 2: rename thành tên mình muốn, vd: 'new-name'
+	+/ Bước 3: edit file '\inc\theme-options\options\function.options.php'.
+		tìm dòng '$arr_tabs' và thêm 'new-name' vào mảng:
+		$arr_tabs = array(	'header',
+					'page-title',
+					'body',
+					'buttons',
+					'effect',
+					'footer',
+					'team',
+					'styling',
+					'custom-css',
+					'animations',
+					'new-name', 	//=====> Thêm vào cuối hay vị trí nào mình muốn xuất hiện
+				);
+	+/ Chú ý: trong folder mới 'new-name' có 2 file: 'tab.php' là tab cha, 'tab-subs.php' là các tab con (nếu ko muốn tab con thì để file này trống)
+
+------------
+Danh sách Type Field: xem (/inc\theme-options\options\tabs\a-sample\tab.php)
+
+**Update : 
++/ Download: https://wordpress.org/plugins/redux-framework/
++/ Giải nén
++/ Tìm và copy folder 'ReduxCore' thay thế cho folder 'ReduxCore' trong theme hiện tai: inc\theme-options\ReduxCore
++/ done
